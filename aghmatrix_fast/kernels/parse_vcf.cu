@@ -74,8 +74,11 @@ void decode_center(const unsigned char* text, const long long* starts,
     }
     __syncthreads();
     long long base = (long long)row * samples;
-    if (bad) {
-        if (lane == 0) errors[row] = bad;
+    // Snapshot the shared record error before any lane can update it.
+    const int record_error = bad;
+    __syncthreads();
+    if (record_error) {
+        if (lane == 0) errors[row] = record_error;
         for (int s = lane; s < samples; s += blockDim.x) z[base+s] = 0.0;
         return;
     }
