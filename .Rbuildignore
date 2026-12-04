@@ -3,3 +3,14 @@
 ^\.travis\.yml$ 
 ^README\.Rmd$  
 ^.gitignore$  
+^aghmatrix_fast$
+^pyproject\.toml$
+^tests/python$
+^benchmarks$
+^UPSTREAM_README\.md$
+^\.github$
+^\.pytest_cache$
+^\.venv$
+^build$
+^dist$
+^aghmatrix_fast\.egg-info$

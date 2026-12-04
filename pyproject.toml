@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aghmatrix-fast"
+version = "0.1.0"
+description = "GPU-native streaming tetraploid VanRaden genomic relationship matrices"
+requires-python = ">=3.10,<3.15"
+license = {text = "GPL-3.0-only"}
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+gpu = ["cupy-cuda12x>=13.4,<15", "nvidia-nvcomp-cu12>=6.0.0.12,<7"]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+aghmatrix-fast = "aghmatrix_fast.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["aghmatrix_fast*"]
+
+[tool.setuptools.package-data]
+aghmatrix_fast = ["kernels/*.cu"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+markers = ["gpu: requires a working NVIDIA CUDA GPU and nvCOMP"]

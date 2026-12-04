@@ -2,3 +2,12 @@
 .Rhistory
 .RData
 .Ruserdata
+
+# Python development
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
